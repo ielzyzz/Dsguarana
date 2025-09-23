@@ -65,15 +65,42 @@
   <div class="cbac"> 
      <!-- Coberturas -->
     <div class="coberturas">
-      <div class="opcaoc">CARAMELO </div>
-      <div class="opcaoc">AÇAÍ</div>
-      <div class="opcaoc">KIWI</div>
-      <div class="opcaoc">LEITE CONDENSADO</div>
-      <div class="opcaoc">MORANGO</div>
-      <div class="opcaoc">CHOCOLATE</div>
-      <div class="opcaoc">BLUE ICE KIDS</div>
-      <div class="opcaoc">MENTA</div>
-      <div class="opcaoc">UVA</div>
+      <div class="cobertura-item">
+        <div class="opcaoc">CARAMELO</div>
+        <div class="cobertura-valor">R$ 2,00</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">AÇAÍ</div>
+        <div class="cobertura-valor">R$ 3,00</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">KIWI</div>
+        <div class="cobertura-valor">R$ 2,50</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">LEITE CONDENSADO</div>
+        <div class="cobertura-valor">R$ 2,00</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">MORANGO</div>
+        <div class="cobertura-valor">R$ 3,00</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">CHOCOLATE</div>
+        <div class="cobertura-valor">R$ 2,50</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">BLUE ICE KIDS</div>
+        <div class="cobertura-valor">R$ 2,50</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">MENTA</div>
+        <div class="cobertura-valor">R$ 2,00</div>
+      </div>
+      <div class="cobertura-item">
+        <div class="opcaoc">UVA</div>
+        <div class="cobertura-valor">R$ 2,50</div>
+      </div>
 
     </div>
   <img src="imgcardapio.png" class="imgcard">
@@ -259,9 +286,21 @@
 </div>
 
 
+  <!-- Carrinho -->
+  <div class="carrinho-container">
+    <h2 class="carrinho-titulo">🛒 MEU CARRINHO</h2>
+    <div id="carrinho-itens" class="carrinho-itens">
+      <p class="carrinho-vazio">Seu carrinho está vazio</p>
+    </div>
+    <div class="carrinho-total">
+      <strong>Total: R$ <span id="total-carrinho">0,00</span></strong>
+    </div>
+    <button id="limpar-carrinho" class="botao-limpar">Limpar Carrinho</button>
+  </div>
+
   <!-- Botão enviar -->
     <div class="butom">
-  <button class="botao-enviar">ENVIAR PEDIDO</button>
+      <button class="botao-enviar">FINALIZAR PEDIDO</button>
     </div>
 
     
@@ -298,6 +337,27 @@ CONFIRA ONDE ESTAMOS LOCALIZADOS 📍
   </section>
 
 
+<!-- Modal de Localização -->
+<div id="modal-localizacao" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>📍 Confirme sua Localização</h2>
+    <p>Para finalizar seu pedido, precisamos da sua localização para entrega:</p>
+    <div class="localizacao-opcoes">
+      <button id="usar-gps" class="botao-localizacao">📱 Usar Localização Atual</button>
+      <button id="escolher-mapa" class="botao-localizacao">🗺️ Escolher no Mapa</button>
+      <div class="endereco-manual">
+        <input type="text" id="endereco-input" placeholder="Ou digite seu endereço completo">
+        <button id="confirmar-endereco" class="botao-confirmar">Confirmar</button>
+      </div>
+    </div>
+    <div id="localizacao-selecionada" class="localizacao-info" style="display: none;">
+      <p><strong>Localização selecionada:</strong></p>
+      <p id="endereco-texto"></p>
+      <button id="finalizar-pedido" class="botao-finalizar">Enviar Pedido via WhatsApp</button>
+    </div>
+  </div>
+</div>
 
 
 <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
